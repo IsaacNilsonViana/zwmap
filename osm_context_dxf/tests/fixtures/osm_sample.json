@@ -1,0 +1,174 @@
+{
+  "version": 0.6,
+  "generator": "offline-fixture",
+  "osm3s": {
+    "timestamp_osm_base": "2026-01-15T12:00:00Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "way",
+      "id": 1001,
+      "tags": { "highway": "residential", "name": "Rua Teste Norte" },
+      "geometry": [
+        { "lon": -53.7460, "lat": -24.7220 },
+        { "lon": -53.7445, "lat": -24.7220 },
+        { "lon": -53.7430, "lat": -24.7220 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 1002,
+      "tags": { "highway": "residential", "name": "Rua Teste Sul" },
+      "geometry": [
+        { "lon": -53.7460, "lat": -24.7240 },
+        { "lon": -53.7445, "lat": -24.7240 },
+        { "lon": -53.7430, "lat": -24.7240 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 1003,
+      "tags": { "highway": "secondary", "name": "Avenida Teste Oeste" },
+      "geometry": [
+        { "lon": -53.7460, "lat": -24.7215 },
+        { "lon": -53.7460, "lat": -24.7220 },
+        { "lon": -53.7460, "lat": -24.7240 },
+        { "lon": -53.7460, "lat": -24.7245 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 1004,
+      "tags": { "highway": "secondary", "name": "Avenida Teste Leste" },
+      "geometry": [
+        { "lon": -53.7430, "lat": -24.7215 },
+        { "lon": -53.7430, "lat": -24.7220 },
+        { "lon": -53.7430, "lat": -24.7240 },
+        { "lon": -53.7430, "lat": -24.7245 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 1005,
+      "tags": { "highway": "residential", "name": "Rua Teste Norte" },
+      "geometry": [
+        { "lon": -53.7460, "lat": -24.7220 },
+        { "lon": -53.7445, "lat": -24.7220 },
+        { "lon": -53.7430, "lat": -24.7220 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 1006,
+      "tags": { "highway": "service" },
+      "geometry": [
+        { "lon": -53.7450, "lat": -24.7242 },
+        { "lon": -53.7445, "lat": -24.7242 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 2001,
+      "tags": { "building": "yes" },
+      "geometry": [
+        { "lon": -53.7455, "lat": -24.7225 },
+        { "lon": -53.7450, "lat": -24.7225 },
+        { "lon": -53.7450, "lat": -24.7229 },
+        { "lon": -53.7455, "lat": -24.7229 },
+        { "lon": -53.7455, "lat": -24.7225 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 2002,
+      "tags": { "building": "yes" },
+      "geometry": [
+        { "lon": -53.74490, "lat": -24.72250 },
+        { "lon": -53.74489, "lat": -24.72250 },
+        { "lon": -53.74489, "lat": -24.72251 },
+        { "lon": -53.74490, "lat": -24.72251 },
+        { "lon": -53.74490, "lat": -24.72250 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 3001,
+      "tags": { "waterway": "stream", "name": "Córrego Exemplo" },
+      "geometry": [
+        { "lon": -53.7468, "lat": -24.7212 },
+        { "lon": -53.7452, "lat": -24.7216 },
+        { "lon": -53.7438, "lat": -24.7214 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 4001,
+      "tags": { "natural": "water", "name": "Lago Exemplo" },
+      "geometry": [
+        { "lon": -53.7426, "lat": -24.7222 },
+        { "lon": -53.7418, "lat": -24.7222 },
+        { "lon": -53.7418, "lat": -24.7232 },
+        { "lon": -53.7426, "lat": -24.7232 },
+        { "lon": -53.7426, "lat": -24.7222 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 5001,
+      "tags": { "leisure": "park", "name": "Parque Exemplo" },
+      "geometry": [
+        { "lon": -53.7428, "lat": -24.7218 },
+        { "lon": -53.7415, "lat": -24.7218 },
+        { "lon": -53.7415, "lat": -24.7238 },
+        { "lon": -53.7428, "lat": -24.7238 },
+        { "lon": -53.7428, "lat": -24.7218 }
+      ]
+    },
+    {
+      "type": "way",
+      "id": 6001,
+      "tags": { "boundary": "administrative", "admin_level": "8" },
+      "geometry": [
+        { "lon": -53.7469, "lat": -24.7248 },
+        { "lon": -53.7412, "lat": -24.7248 }
+      ]
+    },
+    {
+      "type": "relation",
+      "id": 7001,
+      "tags": { "type": "multipolygon", "building": "commercial" },
+      "members": [
+        {
+          "type": "way",
+          "role": "outer",
+          "geometry": [
+            { "lon": -53.7445, "lat": -24.7226 },
+            { "lon": -53.7435, "lat": -24.7226 },
+            { "lon": -53.7435, "lat": -24.7235 },
+            { "lon": -53.7445, "lat": -24.7235 },
+            { "lon": -53.7445, "lat": -24.7226 }
+          ]
+        },
+        {
+          "type": "way",
+          "role": "inner",
+          "geometry": [
+            { "lon": -53.7442, "lat": -24.7229 },
+            { "lon": -53.7438, "lat": -24.7229 },
+            { "lon": -53.7438, "lat": -24.7232 },
+            { "lon": -53.7442, "lat": -24.7232 },
+            { "lon": -53.7442, "lat": -24.7229 }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "node",
+      "id": 9001,
+      "lat": -24.7230,
+      "lon": -53.7440,
+      "tags": { "amenity": "bench" }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Build / PyInstaller
+build/
+dist/
+*.manifest
+*.exe
+
+# Logs / temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Large raw example dump (keep code, fixtures, docs and smaller examples)
+osm_context_dxf/exemplos/toledo_urbana/osm_raw.json
