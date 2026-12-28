@@ -102,7 +102,7 @@ function updateLayerTotals() {
       group.classList.toggle("layer-off", !on);
     }
   }
-  activeCountEl.textContent = `${formatInt(total)} entidades`;
+  activeCountEl.textContent = `${formatInt(total)} entidades visíveis`;
   toggleAllBtn.textContent = allOn ? "Ocultar todos" : "Mostrar todos";
 }
 

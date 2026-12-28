@@ -41,6 +41,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -50,6 +51,7 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background: var(--bg);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -249,10 +251,23 @@ code, pre, .mono {
   align-items: center;
 }
 
+.hero-copy,
+.hero-visual,
+.window-frame,
+.cad-workbench,
+.cad-body > *,
+.workflow-panel > *,
+.bento-card,
+.download-main,
+.download-notes {
+  min-width: 0;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
   font-size: 12px;
   font-weight: 500;
   color: var(--accent);
@@ -261,6 +276,7 @@ code, pre, .mono {
   padding: 5px 12px;
   border-radius: 999px;
   margin-bottom: 18px;
+  line-height: 1.35;
 }
 
 .eyebrow .dot {
@@ -268,6 +284,7 @@ code, pre, .mono {
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
+  flex-shrink: 0;
 }
 
 .hero h1 {
@@ -357,6 +374,8 @@ code, pre, .mono {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
 }
 
 .window-badge {
@@ -663,11 +682,14 @@ code, pre, .mono {
 .coord-hud {
   position: absolute;
   left: 12px;
+  right: 12px;
   bottom: 12px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
   padding: 7px 12px;
   border-radius: var(--radius-sm);
   background: rgba(15, 20, 18, 0.88);
@@ -812,8 +834,14 @@ code, pre, .mono {
 
 .sidebar-footer div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 2px 8px;
+}
+
+.sidebar-footer span:last-child {
+  text-align: right;
+  word-break: break-word;
 }
 
 /* ===== Workflow Section ===== */
@@ -1227,6 +1255,20 @@ code, pre, .mono {
 }
 
 /* ===== Responsive ===== */
+@media (max-width: 1080px) {
+  .container {
+    width: min(100% - 28px, var(--max-w));
+  }
+
+  .hero-grid {
+    gap: 32px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 980px) {
   .hero-grid,
   .cad-body,
@@ -1244,6 +1286,10 @@ code, pre, .mono {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .metrics-grid .metric-item:last-child {
+    grid-column: span 2;
+  }
+
   .workflow-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1251,10 +1297,28 @@ code, pre, .mono {
   .section-head {
     flex-direction: column;
     align-items: flex-start;
+    gap: 14px;
+  }
+
+  .section-head h2 {
+    max-width: 100%;
   }
 }
 
 @media (max-width: 720px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .header-inner {
+    height: 58px;
+    gap: 10px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
   .site-nav {
     display: none;
   }
@@ -1263,11 +1327,198 @@ code, pre, .mono {
     display: none;
   }
 
-  .hero {
-    padding: 36px 0 44px;
+  .header-actions .btn-primary {
+    min-height: 38px;
+    padding: 0 13px;
+    font-size: 13px;
   }
 
-  .hero-facts,
+  .hero {
+    padding: 28px 0 40px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.85rem, 8.2vw, 2.5rem);
+  }
+
+  .hero-lead {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+  }
+
+  .hero-cta-row .btn,
+  .download-actions .btn {
+    width: 100%;
+  }
+
+  .hero-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .hero-facts div:last-child {
+    grid-column: span 2;
+  }
+
+  .window-bar {
+    height: 34px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .window-dots {
+    display: none;
+  }
+
+  .lab-section {
+    padding: 52px 0;
+  }
+
+  .cad-toolbar {
+    padding: 12px;
+  }
+
+  .basemap-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .mode-btn {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  .compare-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .compare-control input[type="range"] {
+    flex: 1;
+    width: auto;
+    max-width: 220px;
+  }
+
+  .cad-viewport {
+    min-height: 220px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .pin-btn {
+    top: 8px;
+    right: 8px;
+    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 10.5px;
+  }
+
+  .coord-hud {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .coord-hud .sep {
+    display: none;
+  }
+
+  .layer-row {
+    min-height: 42px;
+    padding: 8px 10px;
+  }
+
+  .layer-row input {
+    width: 18px;
+    height: 18px;
+  }
+
+  .btn-link {
+    min-height: 36px;
+    padding: 6px 8px;
+  }
+
+  .sidebar-footer div {
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .sidebar-footer span:last-child {
+    text-align: left;
+  }
+
+  .workflow-section {
+    padding: 52px 0;
+  }
+
+  .workflow-tabs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+
+  .workflow-panel {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .workflow-panel h3 {
+    font-size: 20px;
+  }
+
+  .workflow-code,
+  .cli-code {
+    padding: 14px;
+    font-size: 11.5px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .bento-section {
+    padding: 12px 0 56px;
+  }
+
+  .bento-card {
+    padding: 20px;
+  }
+
+  .converter-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .field {
+    grid-column: span 2;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .preset-btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
   .converter-results,
   .bento-grid {
     grid-template-columns: 1fr;
@@ -1277,12 +1528,50 @@ code, pre, .mono {
     grid-column: span 1;
   }
 
-  .download-card,
-  .workflow-panel {
-    padding: 24px;
-  }
-
   .cli-head {
     flex-direction: column;
+  }
+
+  .cli-head .btn {
+    width: 100%;
+  }
+
+  .download-section {
+    padding: 0 0 56px;
+  }
+
+  .download-card {
+    padding: 22px;
+    gap: 22px;
+  }
+
+  .download-notes {
+    padding: 18px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-brand {
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .footer-links {
+    gap: 10px 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-version {
+    display: none;
+  }
+
+  .cad-viewport {
+    min-height: 200px;
   }
 }
