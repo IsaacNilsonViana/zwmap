@@ -1205,6 +1205,16 @@ code, pre, .mono {
   color: var(--ink);
 }
 
+.footer-portfolio-link {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  color: var(--accent) !important;
+}
+
+.footer-portfolio-link:hover {
+  color: var(--accent-hover) !important;
+}
+
 .footer-brand a:hover, .footer-links a:hover {
   color: var(--accent);
 }
