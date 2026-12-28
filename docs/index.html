@@ -36,9 +36,8 @@
       </a>
 
       <nav class="site-nav" aria-label="Navegação principal">
-        <a href="#interativo">Visual interativo</a>
         <a href="#fluxo">Como funciona</a>
-        <a href="#layers">Layers DXF</a>
+        <a href="#layers">Ferramentas</a>
         <a href="#download">Download</a>
       </nav>
 
@@ -90,8 +89,8 @@
               Baixar zwmap.exe
               <span class="btn-meta mono">~52 MB</span>
             </a>
-            <a class="btn btn-secondary btn-lg" href="#interativo">
-              Testar visual interativo
+            <a class="btn btn-secondary btn-lg" href="#fluxo">
+              Como funciona
             </a>
           </div>
 
@@ -128,9 +127,6 @@
               height="569"
             />
           </div>
-          <p class="visual-caption mono">
-            Fluxo completo gravado com a prévia real gerada pelo motor <code>zwmap-ctx</code>.
-          </p>
         </div>
       </div>
     </section>
@@ -161,157 +157,12 @@
       </div>
     </section>
 
-    <!-- Visual Interativo (Dark Technical Board) -->
-    <section class="lab-section" id="interativo">
-      <div class="container">
-        <div class="section-head lab-head">
-          <div>
-            <p class="section-tag mono">01 · Visual interativo</p>
-            <h2>Inspecione o DXF de Toledo antes de baixar.</h2>
-          </div>
-          <p class="section-desc">
-            Mova o cursor sobre o mapa para ler coordenadas <code>WGS84</code> e
-            <code>SIRGAS 2000 / UTM 22S</code> em tempo real, troque o modo de visualização CAD e
-            ligue ou desligue layers do contexto.
-          </p>
-        </div>
-
-        <div class="cad-workbench">
-          <div class="cad-toolbar">
-            <div class="basemap-switch" role="group" aria-label="Modo de visualização do mapa">
-              <button type="button" class="mode-btn is-active" data-mode="tecnico">Técnico Claro</button>
-              <button type="button" class="mode-btn" data-mode="blueprint">Blueprint CAD</button>
-              <button type="button" class="mode-btn" data-mode="zwcad">Escuro ZWCAD</button>
-              <button type="button" class="mode-btn" data-mode="topo">Topográfico</button>
-            </div>
-
-            <div class="compare-control">
-              <label for="compareRange" class="mono">Base ↔ DXF</label>
-              <input id="compareRange" type="range" min="0" max="100" value="100" />
-            </div>
-          </div>
-
-          <div class="cad-body">
-            <!-- Viewport interativo -->
-            <div class="cad-viewport mode-tecnico" id="cadViewport" tabindex="0" aria-label="Mapa interativo de Toledo com inspeção de coordenadas">
-              <img
-                src="assets/previa-toledo.png"
-                alt="Prévia base suavizada de Toledo"
-                class="map-layer map-underlay"
-                draggable="false"
-              />
-              <div class="map-overlay-clip" id="mapOverlayClip">
-                <img
-                  src="assets/previa-toledo.png"
-                  alt="Prévia DXF gerada pelo zwmap para o Lago Municipal de Toledo"
-                  class="map-layer map-dxf"
-                  draggable="false"
-                />
-              </div>
-
-              <!-- Sobreposição vetorial interativa que responde aos checkboxes de layers -->
-              <svg
-                class="cad-svg-overlay"
-                id="cadSvgOverlay"
-                viewBox="0 0 1000 440"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <g data-layer-group="CTX_QUADRAS_APROX" opacity="0.28">
-                  <rect x="60" y="68" width="160" height="120" rx="2" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" />
-                  <rect x="615" y="72" width="130" height="90" rx="2" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" />
-                  <rect x="615" y="190" width="130" height="88" rx="2" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" />
-                  <rect x="765" y="72" width="130" height="205" rx="2" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 4" />
-                </g>
-                <g data-layer-group="CTX_HIDRO_AREA" opacity="0.55">
-                  <polygon points="415,92 535,88 552,190 502,256 446,248 418,162" fill="#3b82f6" fill-opacity="0.16" stroke="#2563eb" stroke-width="2" />
-                </g>
-                <g data-layer-group="CTX_HIDRO_LINHA" opacity="0.85">
-                  <polyline points="382,18 414,96" fill="none" stroke="#38bdf8" stroke-width="2.5" />
-                  <polyline points="418,266 438,342 454,412" fill="none" stroke="#38bdf8" stroke-width="2.5" />
-                </g>
-                <g data-layer-group="CTX_AREA_VERDE" opacity="0.55">
-                  <polygon points="342,262 562,258 580,398 370,408" fill="#22c55e" fill-opacity="0.12" stroke="#16a34a" stroke-width="1.5" />
-                  <rect x="14" y="142" width="102" height="148" rx="6" fill="#22c55e" fill-opacity="0.12" stroke="#16a34a" stroke-width="1.5" />
-                </g>
-                <g data-layer-group="CTX_VIAS_EIXO" opacity="0.72">
-                  <line x1="0" y1="88" x2="1000" y2="88" stroke="#f59e0b" stroke-width="2" />
-                  <line x1="590" y1="0" x2="596" y2="440" stroke="#f59e0b" stroke-width="2.5" />
-                  <line x1="600" y1="184" x2="960" y2="184" stroke="#f59e0b" stroke-width="1.6" />
-                  <line x1="600" y1="274" x2="960" y2="274" stroke="#f59e0b" stroke-width="1.6" />
-                  <line x1="285" y1="0" x2="345" y2="440" stroke="#f59e0b" stroke-width="2" />
-                </g>
-                <g data-layer-group="CTX_EDIFICACOES" opacity="0.75">
-                  <rect x="630" y="96" width="22" height="18" fill="#e11d48" fill-opacity="0.22" stroke="#e11d48" stroke-width="1" />
-                  <rect x="660" y="100" width="34" height="22" fill="#e11d48" fill-opacity="0.22" stroke="#e11d48" stroke-width="1" />
-                  <rect x="708" y="128" width="24" height="30" fill="#e11d48" fill-opacity="0.22" stroke="#e11d48" stroke-width="1" />
-                  <rect x="642" y="210" width="32" height="24" fill="#e11d48" fill-opacity="0.22" stroke="#e11d48" stroke-width="1" />
-                  <rect x="785" y="104" width="44" height="28" fill="#e11d48" fill-opacity="0.22" stroke="#e11d48" stroke-width="1" />
-                  <rect x="165" y="172" width="26" height="22" fill="#e11d48" fill-opacity="0.22" stroke="#e11d48" stroke-width="1" />
-                </g>
-                <g data-layer-group="CTX_LIMITES" opacity="0.9">
-                  <rect x="8" y="8" width="984" height="424" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="10 6" />
-                </g>
-                <g data-layer-group="CTX_VIAS_NOME" opacity="0.95">
-                  <text x="612" y="82" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Rua Haroldo Hamilton</text>
-                  <text x="612" y="178" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Rua Raimundo Leonardi</text>
-                </g>
-                <g data-layer-group="CTX_TEXTOS" opacity="0.95">
-                  <text x="438" y="176" fill="#bfdbfe" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Lago Municipal</text>
-                  <text x="392" y="316" fill="#bbf7d0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Parque das Aves</text>
-                </g>
-              </svg>
-
-              <!-- Linha divisória da comparação -->
-              <div class="compare-divider" id="compareDivider" aria-hidden="true">
-                <span class="compare-handle">↔</span>
-              </div>
-
-              <!-- Crosshair & HUD de coordenadas -->
-              <div class="crosshair-x" id="crosshairX" aria-hidden="true"></div>
-              <div class="crosshair-y" id="crosshairY" aria-hidden="true"></div>
-              <div class="coord-hud mono" id="coordHud">
-                <span><strong>WGS84</strong> <span id="hudWgs">-24.72310, -53.74450</span></span>
-                <span class="sep">|</span>
-                <span><strong>UTM 22S</strong> <span id="hudUtm">E 222.366 · N 7.262.930 m</span></span>
-              </div>
-
-              <button type="button" class="pin-btn mono" id="toggleHighlight">
-                Realce vetorial: ON
-              </button>
-            </div>
-
-            <!-- Painel lateral de layers -->
-            <aside class="cad-sidebar" aria-label="Controle de layers DXF">
-              <div class="sidebar-header">
-                <div>
-                  <span class="sidebar-kicker mono">MODEL SPACE · AC1024</span>
-                  <h3 id="activeEntitiesCount" class="mono">1.756 entidades</h3>
-                </div>
-                <button type="button" class="btn-link mono" id="toggleAllLayers">Ocultar todos</button>
-              </div>
-
-              <ul class="layer-list" id="layerList">
-                <!-- Preenchido via JS com os 9 layers reais do relatorio.md -->
-              </ul>
-
-              <div class="sidebar-footer mono">
-                <div><span>BBox</span><span>-53.7515, -24.7258 → -53.7375, -24.7204</span></div>
-                <div><span>Dimensões</span><span>1.428,9 m × 626,8 m</span></div>
-                <div><span>Saída</span><span>contexto.dxf · previa.png · relatorio.md</span></div>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Workflow em 4 etapas -->
     <section class="workflow-section" id="fluxo">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-tag mono">02 · Como funciona</p>
+            <p class="section-tag mono">01 · Como funciona</p>
             <h2>Um fluxo único para sair do navegador e ir direto ao CAD.</h2>
           </div>
         </div>
@@ -341,12 +192,12 @@
       </div>
     </section>
 
-    <!-- Bento Grid: Conversor de Coordenadas + Formatos + CLI -->
+    <!-- Bento Grid: Conversor de Coordenadas + Formatos -->
     <section class="bento-section" id="layers">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-tag mono">03 · Ferramentas &amp; Recursos</p>
+            <p class="section-tag mono">02 · Ferramentas &amp; Recursos</p>
             <h2>Precisão técnica sem abrir o QGIS para cada consulta.</h2>
           </div>
         </div>
@@ -432,23 +283,6 @@
               </li>
             </ul>
           </article>
-
-          <!-- CLI snippet -->
-          <article class="bento-card bento-wide">
-            <div class="cli-head">
-              <div>
-                <span class="card-kicker mono">AUTOMAÇÃO · ZWMAP-CTX</span>
-                <h3>Prefere rodar pelo terminal?</h3>
-                <p class="card-desc">
-                  O mesmo motor de extração vetorial funciona via CLI em scripts Python e pipelines GIS.
-                </p>
-              </div>
-              <button type="button" class="btn btn-secondary mono" id="copyCliBtn">Copiar comando</button>
-            </div>
-            <pre class="cli-code mono"><code id="cliSnippet">.\osm_context_dxf\.venv\Scripts\python.exe -m zwmap_ctx `
-  --bbox -53.7515,-24.7258,-53.7375,-24.7204 `
-  --out .\osm_context_dxf\exemplos\toledo_pr</code></pre>
-          </article>
         </div>
       </div>
     </section>
@@ -458,7 +292,7 @@
       <div class="container">
         <div class="download-card">
           <div class="download-main">
-            <p class="section-tag mono">04 · Download</p>
+            <p class="section-tag mono">03 · Download</p>
             <h2>Baixe o zwmap para Windows.</h2>
             <p class="download-desc">
               Executável standalone (~52 MB). Não exige instalar Python, GDAL ou bibliotecas externas.
@@ -534,6 +368,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
