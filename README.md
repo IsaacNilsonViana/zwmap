@@ -5,10 +5,14 @@
   <p>
     <a href="https://github.com/IsaacNilsonViana/zwmap/releases/download/v0.1.0/zwmap.exe"><strong>⬇ Baixar zwmap.exe (Windows x64 · v0.1.0)</strong></a>
     &nbsp;·&nbsp;
+    <a href="https://isaacnilsonviana.github.io/zwmap/"><strong>Página de Apresentação</strong></a>
+    &nbsp;·&nbsp;
     <a href="https://github.com/IsaacNilsonViana/zwmap/releases/tag/v0.1.0">Notas da Release</a>
     &nbsp;·&nbsp;
     <a href="#documentação">Documentação</a>
   </p>
+  <br />
+  <img src="docs/assets/zwmap-demo.gif" alt="Demonstração de uso do zwmap" width="820" />
 </div>
 
 ---
